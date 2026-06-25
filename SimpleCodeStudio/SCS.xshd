@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+
+-->
+<SyntaxDefinition name="SCS" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+
+  <Color name="Comment"    foreground="#6A9955" fontStyle="italic"/>
+  <Color name="String"     foreground="#CE9178"/>
+  <Color name="Number"     foreground="#B5CEA8"/>
+  <Color name="Keyword"    foreground="#569CD6" fontWeight="bold"/>
+  <Color name="CtrlFlow"   foreground="#C586C0" fontWeight="bold"/>  
+  <Color name="FnDecl"     foreground="#DCDCAA"/>                    
+  <Color name="Boolean"    foreground="#569CD6"/>
+  <Color name="Operator"   foreground="#D4D4D4"/>
+  <Color name="Punctuation" foreground="#808080"/>
+  <Color name="FnCall"     foreground="#DCDCAA"/>
+  <Color name="Variable"   foreground="#9CDCFE"/>
+
+  <RuleSet>
+
+    <Span color="Comment" begin="//" end="\n"/>
+
+    <Span color="String">
+      <Begin>"</Begin>
+      <End>"</End>
+    </Span>
+
+    <Span color="String">
+      <Begin>«</Begin>
+      <End>»</End>
+    </Span>
+
+    <Rule color="Number">
+      \b\d+(\.\d+)?\b
+    </Rule>
+
+    <Keywords color="CtrlFlow">
+      <Word>if</Word>
+      <Word>else</Word>
+      <Word>while</Word>
+    </Keywords>
+
+    <Keywords color="FnDecl">
+      <Word>fn</Word>
+    </Keywords>
+
+    <Keywords color="Keyword">
+      <Word>return</Word>
+      <Word>var</Word>
+      <Word>print</Word>
+      <Word>input</Word>
+    </Keywords>
+
+    <Keywords color="Boolean">
+      <Word>true</Word>
+      <Word>false</Word>
+    </Keywords>
+
+    <Rule color="FnCall">
+      \b[a-zA-Z_][a-zA-Z0-9_]*(?=\s*\()
+    </Rule>
+
+    <Rule color="Operator">
+      [+\-*/=&lt;&gt;!]=?|==|!=|&lt;=|&gt;=
+    </Rule>
+
+    <Rule color="Punctuation">
+      [(){},]
+    </Rule>
+
+  </RuleSet>
+</SyntaxDefinition>

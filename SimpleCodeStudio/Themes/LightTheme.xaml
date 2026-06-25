@@ -1,0 +1,50 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <SolidColorBrush x:Key="WindowBg"         Color="#F0F0F0"/>
+    <SolidColorBrush x:Key="ToolbarBg"        Color="#E8E8E8"/>
+    <SolidColorBrush x:Key="PanelBg"          Color="#F5F5F5"/>
+    <SolidColorBrush x:Key="EditorBg"         Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="TabBg"            Color="#E8E8E8"/>
+    <SolidColorBrush x:Key="ActiveTabBg"      Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="TerminalBg"       Color="#1E1E1E"/>
+    <SolidColorBrush x:Key="TerminalHeaderBg" Color="#2D2D30"/>
+    <SolidColorBrush x:Key="InputRowBg"       Color="#003366"/>
+    <SolidColorBrush x:Key="StatusBarBg"      Color="#007ACC"/>
+
+    <SolidColorBrush x:Key="WindowFg"         Color="#1E1E1E"/>
+    <SolidColorBrush x:Key="PanelHeaderFg"    Color="#555555"/>
+    <SolidColorBrush x:Key="EditorFg"         Color="#1E1E1E"/>
+    <SolidColorBrush x:Key="LineNumbersFg"    Color="#999999"/>
+    <SolidColorBrush x:Key="TabFg"            Color="#1E1E1E"/>
+    <SolidColorBrush x:Key="TerminalFg"       Color="#CCCCCC"/>
+    <SolidColorBrush x:Key="FunctionFg"       Color="#795E26"/>
+    <SolidColorBrush x:Key="CallStackFg"      Color="#A31515"/>
+    <SolidColorBrush x:Key="InputPromptFg"    Color="#9CDCFE"/>
+    <SolidColorBrush x:Key="InputArrowFg"     Color="#4FC1FF"/>
+    <SolidColorBrush x:Key="StatusBarFg"      Color="White"/>
+
+    <SolidColorBrush x:Key="DataGridRowBg"    Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="DataGridAltBg"    Color="#F0F0F0"/>
+    <SolidColorBrush x:Key="DataGridHeaderBg" Color="#E0E0E0"/>
+    <SolidColorBrush x:Key="DataGridHeaderFg" Color="#333333"/>
+
+    <SolidColorBrush x:Key="SplitterBg"       Color="#CCCCCC"/>
+    <SolidColorBrush x:Key="BorderColor"      Color="#CCCCCC"/>
+    <SolidColorBrush x:Key="TabAccentBorder"  Color="#007ACC"/>
+
+    <SolidColorBrush x:Key="ButtonBg"         Color="#E0E0E0"/>
+    <SolidColorBrush x:Key="ButtonHoverBg"    Color="#C8C8C8"/>
+    <SolidColorBrush x:Key="ButtonFg"         Color="#1E1E1E"/>
+    <SolidColorBrush x:Key="RunButtonBg"      Color="#0E7938"/>
+
+    <SolidColorBrush x:Key="InputBoxBg"       Color="#0D1117"/>
+    <SolidColorBrush x:Key="InputBoxFg"       Color="White"/>
+    <SolidColorBrush x:Key="InputBoxBorder"   Color="#4FC1FF"/>
+    <SolidColorBrush x:Key="SubmitButtonBg"   Color="#007ACC"/>
+
+    <SolidColorBrush x:Key="TreeViewGlobalFg" Color="#0000CC"/>
+
+    <Color x:Key="EditorCurrentLineBg">#1E007ACC</Color>
+
+</ResourceDictionary>

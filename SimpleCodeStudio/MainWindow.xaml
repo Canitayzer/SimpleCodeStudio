@@ -1,0 +1,289 @@
+<Window x:Class="SimpleCodeStudio.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
+        xmlns:local="clr-namespace:SimpleCodeStudio"
+        Title="Simple Code Studio - IDE" Height="760" Width="1120"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowBg}"
+        Foreground="{DynamicResource WindowFg}"
+        FontFamily="Segoe UI">
+
+    <Window.DataContext>
+        <local:MainViewModel />
+    </Window.DataContext>
+
+    <Window.InputBindings>
+        <KeyBinding Key="F5"           Command="{Binding RunCommand}"/>
+        <KeyBinding Key="S" Modifiers="Ctrl" Command="{Binding SaveCommand}"/>
+    </Window.InputBindings>
+
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background"      Value="{DynamicResource ButtonBg}"/>
+            <Setter Property="Foreground"      Value="{DynamicResource ButtonFg}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding"         Value="14,6"/>
+            <Setter Property="Margin"          Value="0,0,6,0"/>
+            <Setter Property="Cursor"          Value="Hand"/>
+            <Setter Property="FontSize"        Value="12"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource ButtonHoverBg}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="TextBlock" x:Key="PanelHeader">
+            <Setter Property="Foreground"   Value="{DynamicResource PanelHeaderFg}"/>
+            <Setter Property="FontWeight"   Value="SemiBold"/>
+            <Setter Property="FontSize"     Value="10"/>
+            <Setter Property="Margin"       Value="10,6,10,6"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        </Style>
+
+        <Style TargetType="GridSplitter">
+            <Setter Property="Background" Value="{DynamicResource SplitterBg}"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="200"/>
+            <RowDefinition Height="24"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Background="{DynamicResource ToolbarBg}"
+                BorderBrush="{DynamicResource BorderColor}"
+                BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0">
+                <Button Content="▶  Запуск  (F5)"
+                        Command="{Binding RunCommand}"
+                        Background="{DynamicResource RunButtonBg}"
+                        Foreground="White"
+                        FontWeight="Bold"/>
+                <Button Content="💾  Сохранить  (Ctrl+S)" Command="{Binding SaveCommand}"/>
+                <Button Content="{Binding ThemeButtonText}" Command="{Binding ToggleThemeCommand}"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="190" MinWidth="100"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="*"   MinWidth="200"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="260" MinWidth="130"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0" Background="{DynamicResource PanelBg}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Border BorderBrush="{DynamicResource BorderColor}" BorderThickness="0,0,0,1">
+                    <TextBlock Text="ИНСПЕКТОР КОДА" Style="{StaticResource PanelHeader}"/>
+                </Border>
+                <TreeView Grid.Row="1"
+                          Background="Transparent"
+                          BorderThickness="0"
+                          Foreground="{DynamicResource WindowFg}"
+                          Margin="4">
+                    <TreeViewItem Header="▸ global"
+                                  IsExpanded="True"
+                                  Foreground="{DynamicResource TreeViewGlobalFg}"
+                                  FontFamily="Consolas"
+                                  FontSize="13">
+                        <TreeViewItem.ItemContainerStyle>
+                            <Style TargetType="TreeViewItem">
+                                <Setter Property="Foreground" Value="{DynamicResource FunctionFg}"/>
+                                <Setter Property="FontFamily" Value="Consolas"/>
+                                <Setter Property="FontSize"   Value="12"/>
+                            </Style>
+                        </TreeViewItem.ItemContainerStyle>
+                        <TreeViewItem.ItemsSource>
+                            <Binding Path="DataContext.FunctionList"
+                                     RelativeSource="{RelativeSource AncestorType=Window}"/>
+                        </TreeViewItem.ItemsSource>
+                    </TreeViewItem>
+                </TreeView>
+            </Grid>
+
+            <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch"/>
+
+            <Grid Grid.Column="2" Background="{DynamicResource EditorBg}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Orientation="Horizontal" Background="{DynamicResource TabBg}">
+                    <Border Background="{DynamicResource ActiveTabBg}"
+                            BorderBrush="{DynamicResource TabAccentBorder}"
+                            BorderThickness="0,2,0,0">
+                        <TextBlock Text="  main.scs  "
+                                   Foreground="{DynamicResource TabFg}"
+                                   FontFamily="Consolas"
+                                   FontSize="13"
+                                   Padding="4,5"/>
+                    </Border>
+                </StackPanel>
+
+                <avalonEdit:TextEditor
+                    x:Name="CodeEditor"
+                    Grid.Row="1"
+                    FontFamily="Consolas"
+                    FontSize="15"
+                    ShowLineNumbers="True"
+                    Background="{DynamicResource EditorBg}"
+                    Foreground="{DynamicResource EditorFg}"
+                    LineNumbersForeground="{DynamicResource LineNumbersFg}"
+                    BorderThickness="0"
+                    Padding="4"
+                    WordWrap="False"/>
+            </Grid>
+
+            <GridSplitter Grid.Column="3" HorizontalAlignment="Stretch"/>
+
+            <Grid Grid.Column="4" Background="{DynamicResource PanelBg}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="5"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Border BorderBrush="{DynamicResource BorderColor}" BorderThickness="0,0,0,1">
+                        <TextBlock Text="ПЕРЕМЕННЫЕ" Style="{StaticResource PanelHeader}"/>
+                    </Border>
+                    <DataGrid Grid.Row="1"
+                              ItemsSource="{Binding Variables}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              HeadersVisibility="Column"
+                              Background="Transparent"
+                              BorderThickness="0"
+                              RowBackground="{DynamicResource DataGridRowBg}"
+                              AlternatingRowBackground="{DynamicResource DataGridAltBg}"
+                              Foreground="{DynamicResource WindowFg}"
+                              GridLinesVisibility="None"
+                              FontFamily="Consolas"
+                              FontSize="12">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background"      Value="{DynamicResource DataGridHeaderBg}"/>
+                                <Setter Property="Foreground"      Value="{DynamicResource DataGridHeaderFg}"/>
+                                <Setter Property="FontSize"        Value="11"/>
+                                <Setter Property="Padding"         Value="6,4"/>
+                                <Setter Property="BorderBrush"     Value="{DynamicResource BorderColor}"/>
+                                <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Имя"      Binding="{Binding Name}"  Width="*"/>
+                            <DataGridTextColumn Header="Значение" Binding="{Binding Value}" Width="*"/>
+                            <DataGridTextColumn Header="Тип"      Binding="{Binding Type}"  Width="60"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+
+                <GridSplitter Grid.Row="1" HorizontalAlignment="Stretch"/>
+
+                <Grid Grid.Row="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Border BorderBrush="{DynamicResource BorderColor}" BorderThickness="0,0,0,1">
+                        <TextBlock Text="СТЕК ВЫЗОВОВ" Style="{StaticResource PanelHeader}"/>
+                    </Border>
+                    <ListBox Grid.Row="1"
+                             ItemsSource="{Binding CallStack}"
+                             FontFamily="Consolas"
+                             FontSize="12"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             Foreground="{DynamicResource CallStackFg}"
+                             Margin="4"/>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <Grid Grid.Row="2" Background="#0C0C0C">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="26"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Border BorderBrush="#3F3F46" BorderThickness="0,1,0,1" Background="#1C1C1C">
+                <TextBlock Text="ТЕРМИНАЛ ВЫПОЛНЕНИЯ" Style="{StaticResource PanelHeader}"
+                           Foreground="#AAAAAA"/>
+            </Border>
+
+            <TextBox Grid.Row="1"
+                     Text="{Binding ConsoleOutput}"
+                     IsReadOnly="True"
+                     VerticalScrollBarVisibility="Auto"
+                     FontFamily="Consolas"
+                     FontSize="13"
+                     Background="#0C0C0C"
+                     Foreground="#CCCCCC"
+                     BorderThickness="0"
+                     Padding="12,8"/>
+
+            <Border Grid.Row="2"
+                    Background="{DynamicResource InputRowBg}"
+                    Padding="10,8"
+                    Visibility="{Binding IsInputActive, Converter={StaticResource BoolToVis}}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="▶"
+                               Foreground="{DynamicResource InputArrowFg}"
+                               VerticalAlignment="Center"
+                               Margin="0,0,6,0"
+                               FontFamily="Consolas"/>
+                    <TextBlock Text="{Binding InputPrompt}"
+                               VerticalAlignment="Center"
+                               Margin="0,0,10,0"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource InputPromptFg}"
+                               FontFamily="Consolas"
+                               FontSize="13"/>
+                    <TextBox x:Name="InputBox"
+                             Text="{Binding UserInput, UpdateSourceTrigger=PropertyChanged}"
+                             Width="280"
+                             Margin="0,0,10,0"
+                             FontFamily="Consolas"
+                             FontSize="13"
+                             VerticalContentAlignment="Center"
+                             Background="{DynamicResource InputBoxBg}"
+                             Foreground="{DynamicResource InputBoxFg}"
+                             CaretBrush="{DynamicResource InputBoxFg}"
+                             BorderBrush="{DynamicResource InputBoxBorder}"
+                             KeyDown="InputBox_KeyDown"/>
+                    <Button Content="Ввод  ↵"
+                            Command="{Binding SubmitInputCommand}"
+                            Background="{DynamicResource SubmitButtonBg}"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            Padding="12,5"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="3" Background="{DynamicResource StatusBarBg}">
+            <TextBlock Text="{Binding StatusText}"
+                       Foreground="{DynamicResource StatusBarFg}"
+                       FontSize="11"
+                       VerticalAlignment="Center"
+                       Margin="10,0"/>
+        </Border>
+    </Grid>
+</Window>
